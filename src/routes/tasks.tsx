@@ -206,7 +206,7 @@ function TasksPage() {
                       className={
                         "press grid size-11 shrink-0 place-items-center rounded-full border-2 " +
                         (task.completed
-                          ? "border-success bg-success text-success-foreground"
+                          ? "border-success bg-success text-primary-foreground"
                           : "border-border text-transparent hover:border-primary")
                       }
                     >
