@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Cloud, CloudRain, CloudSun, Sun, Droplets, Wind, CloudDrizzle, AlertTriangle, Timer } from "lucide-react";
-import { Screen, AppBar, Card, StatTile, Progress, Pill, SectionTitle } from "@/components/ui-kit";
+import { Screen, AppBar, Card, Progress, Pill, SectionTitle } from "@/components/ui-kit";
 import type { Tone } from "@/components/ui-kit";
 import { useLang } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
