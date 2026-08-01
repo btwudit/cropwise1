@@ -15,8 +15,8 @@ export function Screen({
   padded = true,
 }: {
   children: ReactNode;
-  className?: string;
-  padded?: boolean;
+  className?: string | undefined;
+  padded?: boolean | undefined;
 }) {
   return (
     <div className={cn("min-h-dvh pb-28", padded && "px-4 pt-4", className)}>{children}</div>
@@ -31,10 +31,10 @@ export function AppBar({
   tone = "light",
 }: {
   title: ReactNode;
-  subtitle?: ReactNode;
-  back?: boolean;
-  right?: ReactNode;
-  tone?: "light" | "green";
+  subtitle?: ReactNode | undefined;
+  back?: boolean | undefined;
+  right?: ReactNode | undefined;
+  tone?: "light" | "green" | undefined;
 }) {
   const router = useRouter();
   const green = tone === "green";
@@ -82,8 +82,8 @@ export function Card({
   onClick,
 }: {
   children: ReactNode;
-  className?: string;
-  onClick?: () => void;
+  className?: string | undefined;
+  onClick?: () => void | undefined;
 }) {
   if (onClick) {
     return (
@@ -106,9 +106,9 @@ export function SectionTitle({
   icon,
 }: {
   title: ReactNode;
-  action?: ReactNode;
-  actionTo?: string;
-  icon?: ReactNode;
+  action?: ReactNode | undefined;
+  actionTo?: string | undefined;
+  icon?: ReactNode | undefined;
 }) {
   return (
     <div className="mb-3 flex items-end justify-between gap-3">
@@ -147,8 +147,8 @@ export function Pill({
   className,
 }: {
   children: ReactNode;
-  tone?: Tone;
-  className?: string;
+  tone?: Tone | undefined;
+  className?: string | undefined;
 }) {
   return (
     <span
@@ -169,8 +169,8 @@ export function IconBadge({
   size = "md",
 }: {
   children: ReactNode;
-  tone?: Tone;
-  size?: "sm" | "md" | "lg";
+  tone?: Tone | undefined;
+  size?: "sm" | "md" | "lg" | undefined;
 }) {
   return (
     <span
@@ -195,8 +195,8 @@ export function Button({
   ...rest
 }: {
   children: ReactNode;
-  variant?: "primary" | "outline" | "ghost" | "soft" | "danger" | "gold";
-  size?: "sm" | "md" | "lg";
+  variant?: "primary" | "outline" | "ghost" | "soft" | "danger" | "gold" | undefined;
+  size?: "sm" | "md" | "lg" | undefined;
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
@@ -231,11 +231,11 @@ export function LinkButton({
 }: {
   to: string;
   children: ReactNode;
-  variant?: "primary" | "outline" | "ghost" | "soft" | "gold";
-  size?: "sm" | "md" | "lg";
-  className?: string;
-  params?: Record<string, string>;
-  search?: Record<string, unknown>;
+  variant?: "primary" | "outline" | "ghost" | "soft" | "gold" | undefined;
+  size?: "sm" | "md" | "lg" | undefined;
+  className?: string | undefined;
+  params?: Record<string, string> | undefined;
+  search?: Record<string, unknown> | undefined;
 }) {
   return (
     <Link
@@ -267,8 +267,8 @@ export function Progress({
   className,
 }: {
   value: number;
-  tone?: "primary" | "success" | "warning" | "danger" | "info";
-  className?: string;
+  tone?: "primary" | "success" | "warning" | "danger" | "info" | undefined;
+  className?: string | undefined;
 }) {
   return (
     <div className={cn("h-2 w-full overflow-hidden rounded-full bg-muted", className)}>
@@ -295,8 +295,8 @@ export function StatTile({
 }: {
   label: ReactNode;
   value: ReactNode;
-  icon?: ReactNode;
-  tone?: Tone;
+  icon?: ReactNode | undefined;
+  tone?: Tone | undefined;
 }) {
   return (
     <div className="surface-tile p-3">
@@ -321,8 +321,8 @@ export function EmptyState({
 }: {
   icon: ReactNode;
   title: ReactNode;
-  body?: ReactNode;
-  action?: ReactNode;
+  body?: ReactNode | undefined;
+  action?: ReactNode | undefined;
 }) {
   return (
     <div className="fade-up flex flex-col items-center px-6 py-14 text-center">
@@ -342,7 +342,7 @@ export function Field({
   children,
 }: {
   label: ReactNode;
-  hint?: ReactNode;
+  hint?: ReactNode | undefined;
   children: ReactNode;
 }) {
   return (
@@ -368,9 +368,9 @@ export function Chip({
   children,
   onClick,
 }: {
-  active?: boolean;
+  active?: boolean | undefined;
   children: ReactNode;
-  onClick?: () => void;
+  onClick?: () => void | undefined;
 }) {
   return (
     <button

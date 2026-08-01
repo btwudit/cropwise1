@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CommunityRouteImport } from './routes/community'
 import { Route as FarmRouteImport } from './routes/farm'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as MarketRouteImport } from './routes/market'
 import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as WeatherRouteImport } from './routes/weather'
+import { Route as CommunityIndexRouteImport } from './routes/community.index'
 import { Route as FarmIndexRouteImport } from './routes/farm.index'
 import { Route as FarmCropsRouteImport } from './routes/farm.crops'
 import { Route as FarmTimelineRouteImport } from './routes/farm.timeline'
@@ -28,6 +31,11 @@ import { Route as ScanTreatmentIdRouteImport } from './routes/scan.treatment.$id
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FarmRoute = FarmRouteImport.update({
@@ -49,6 +57,16 @@ const TasksRoute = TasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
   getParentRoute: () => rootRouteImport,
+} as any)
+const WeatherRoute = WeatherRouteImport.update({
+  id: '/weather',
+  path: '/weather',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityIndexRoute = CommunityIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CommunityRoute,
 } as any)
 const FarmIndexRoute = FarmIndexRouteImport.update({
   id: '/',
@@ -103,10 +121,12 @@ const ScanTreatmentIdRoute = ScanTreatmentIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/community': typeof CommunityRouteWithChildren
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
   '/market': typeof MarketRoute
   '/tasks': typeof TasksRoute
+  '/weather': typeof WeatherRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
@@ -114,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
   '/scan/questions': typeof ScanQuestionsRoute
+  '/community/': typeof CommunityIndexRoute
   '/farm/': typeof FarmIndexRoute
   '/scan/result/$id': typeof ScanResultIdRoute
   '/scan/treatment/$id': typeof ScanTreatmentIdRoute
@@ -123,6 +144,7 @@ export interface FileRoutesByTo {
   '/features': typeof FeaturesRoute
   '/market': typeof MarketRoute
   '/tasks': typeof TasksRoute
+  '/weather': typeof WeatherRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
@@ -130,6 +152,7 @@ export interface FileRoutesByTo {
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
   '/scan/questions': typeof ScanQuestionsRoute
+  '/community': typeof CommunityIndexRoute
   '/farm': typeof FarmIndexRoute
   '/scan/result/$id': typeof ScanResultIdRoute
   '/scan/treatment/$id': typeof ScanTreatmentIdRoute
@@ -137,10 +160,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/community': typeof CommunityRouteWithChildren
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
   '/market': typeof MarketRoute
   '/tasks': typeof TasksRoute
+  '/weather': typeof WeatherRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
@@ -148,6 +173,7 @@ export interface FileRoutesById {
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
   '/scan/questions': typeof ScanQuestionsRoute
+  '/community/': typeof CommunityIndexRoute
   '/farm/': typeof FarmIndexRoute
   '/scan/result/$id': typeof ScanResultIdRoute
   '/scan/treatment/$id': typeof ScanTreatmentIdRoute
@@ -156,10 +182,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/community'
     | '/farm'
     | '/features'
     | '/market'
     | '/tasks'
+    | '/weather'
     | '/farm/crops'
     | '/farm/timeline'
     | '/onboarding/otp'
@@ -167,6 +195,7 @@ export interface FileRouteTypes {
     | '/scan/analyzing'
     | '/scan/history'
     | '/scan/questions'
+    | '/community/'
     | '/farm/'
     | '/scan/result/$id'
     | '/scan/treatment/$id'
@@ -176,6 +205,7 @@ export interface FileRouteTypes {
     | '/features'
     | '/market'
     | '/tasks'
+    | '/weather'
     | '/farm/crops'
     | '/farm/timeline'
     | '/onboarding/otp'
@@ -183,16 +213,19 @@ export interface FileRouteTypes {
     | '/scan/analyzing'
     | '/scan/history'
     | '/scan/questions'
+    | '/community'
     | '/farm'
     | '/scan/result/$id'
     | '/scan/treatment/$id'
   id:
     | '__root__'
     | '/'
+    | '/community'
     | '/farm'
     | '/features'
     | '/market'
     | '/tasks'
+    | '/weather'
     | '/farm/crops'
     | '/farm/timeline'
     | '/onboarding/otp'
@@ -200,6 +233,7 @@ export interface FileRouteTypes {
     | '/scan/analyzing'
     | '/scan/history'
     | '/scan/questions'
+    | '/community/'
     | '/farm/'
     | '/scan/result/$id'
     | '/scan/treatment/$id'
@@ -207,10 +241,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CommunityRoute: typeof CommunityRouteWithChildren
   FarmRoute: typeof FarmRouteWithChildren
   FeaturesRoute: typeof FeaturesRoute
   MarketRoute: typeof MarketRoute
   TasksRoute: typeof TasksRoute
+  WeatherRoute: typeof WeatherRoute
   OnboardingOtpRoute: typeof OnboardingOtpRoute
   OnboardingPhoneRoute: typeof OnboardingPhoneRoute
   ScanAnalyzingRoute: typeof ScanAnalyzingRoute
@@ -227,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/farm': {
@@ -256,6 +299,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/tasks'
       preLoaderRoute: typeof TasksRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/weather': {
+      id: '/weather'
+      path: '/weather'
+      fullPath: '/weather'
+      preLoaderRoute: typeof WeatherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/': {
+      id: '/community/'
+      path: '/'
+      fullPath: '/community/'
+      preLoaderRoute: typeof CommunityIndexRouteImport
+      parentRoute: typeof CommunityRoute
     }
     '/farm/': {
       id: '/farm/'
@@ -330,6 +387,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface CommunityRouteChildren {
+  CommunityIndexRoute: typeof CommunityIndexRoute
+}
+
+const CommunityRouteChildren: CommunityRouteChildren = {
+  CommunityIndexRoute: CommunityIndexRoute,
+}
+
+const CommunityRouteWithChildren = CommunityRoute._addFileChildren(
+  CommunityRouteChildren,
+)
+
 interface FarmRouteChildren {
   FarmCropsRoute: typeof FarmCropsRoute
   FarmTimelineRoute: typeof FarmTimelineRoute
@@ -346,10 +415,12 @@ const FarmRouteWithChildren = FarmRoute._addFileChildren(FarmRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CommunityRoute: CommunityRouteWithChildren,
   FarmRoute: FarmRouteWithChildren,
   FeaturesRoute: FeaturesRoute,
   MarketRoute: MarketRoute,
   TasksRoute: TasksRoute,
+  WeatherRoute: WeatherRoute,
   OnboardingOtpRoute: OnboardingOtpRoute,
   OnboardingPhoneRoute: OnboardingPhoneRoute,
   ScanAnalyzingRoute: ScanAnalyzingRoute,
