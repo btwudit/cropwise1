@@ -36,18 +36,18 @@ function ProfilePage() {
   const { user, premium } = state;
 
   const stats = [
-    { label: t({ hi: "स्कैन", en: "Scans" }), value: state.scans.length, icon: <Scan className="size-3.5" /> },
+    { label: { hi: "स्कैन", en: "Scans" }, value: state.scans.length, icon: <Scan className="size-3.5" /> },
     {
-      label: t({ hi: "कार्य पूरे", en: "Tasks done" }),
+      label: { hi: "कार्य पूरे", en: "Tasks done" },
       value: state.tasks.filter((tt) => tt.completed).length,
       icon: <Trophy className="size-3.5" />,
     },
     {
-      label: t({ hi: "खेत क्षेत्र", en: "Farm area" }),
+      label: { hi: "खेत क्षेत्र", en: "Farm area" },
       value: `${state.farm.areaValue}`,
       icon: <Sprout className="size-3.5" />,
     },
-    { label: t({ hi: "दिन सक्रिय", en: "Days active" }), value: 42, icon: <Leaf className="size-3.5" /> },
+    { label: { hi: "दिन सक्रिय", en: "Days active" }, value: 42, icon: <Leaf className="size-3.5" /> },
   ];
 
   const settingsRows: { icon: React.ReactNode; label: { hi: string; en: string }; to: string }[] = [
@@ -76,10 +76,10 @@ function ProfilePage() {
         </div>
         <div className="mt-5 grid grid-cols-4 gap-2">
           {stats.map((s) => (
-            <div key={String(s.label.hi)} className="rounded-xl bg-primary-foreground/10 p-2 text-center">
+            <div key={s.label.hi} className="rounded-xl bg-primary-foreground/10 p-2 text-center">
               <div className="mx-auto grid size-7 place-items-center rounded-lg bg-primary-foreground/15">{s.icon}</div>
               <p className="mt-1 text-sm font-bold leading-none">{s.value}</p>
-              <p className="mt-1 text-[10px] leading-tight text-primary-foreground/80">{s.label}</p>
+              <p className="mt-1 text-[10px] leading-tight text-primary-foreground/80">{t(s.label)}</p>
             </div>
           ))}
         </div>

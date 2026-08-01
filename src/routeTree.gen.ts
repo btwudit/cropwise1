@@ -11,17 +11,25 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CommunityRouteImport } from './routes/community'
+import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as FarmRouteImport } from './routes/farm'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as MarketRouteImport } from './routes/market'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as WeatherRouteImport } from './routes/weather'
 import { Route as CommunityIndexRouteImport } from './routes/community.index'
+import { Route as CommunityMapRouteImport } from './routes/community.map'
 import { Route as FarmIndexRouteImport } from './routes/farm.index'
 import { Route as FarmCropsRouteImport } from './routes/farm.crops'
 import { Route as FarmTimelineRouteImport } from './routes/farm.timeline'
 import { Route as OnboardingOtpRouteImport } from './routes/onboarding.otp'
 import { Route as OnboardingPhoneRouteImport } from './routes/onboarding.phone'
+import { Route as OnboardingProfileRouteImport } from './routes/onboarding.profile'
 import { Route as ScanAnalyzingRouteImport } from './routes/scan.analyzing'
 import { Route as ScanHistoryRouteImport } from './routes/scan.history'
 import { Route as ScanQuestionsRouteImport } from './routes/scan.questions'
@@ -38,6 +46,11 @@ const CommunityRoute = CommunityRouteImport.update({
   path: '/community',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExpensesRoute = ExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FarmRoute = FarmRouteImport.update({
   id: '/farm',
   path: '/farm',
@@ -48,9 +61,34 @@ const FeaturesRoute = FeaturesRouteImport.update({
   path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketRoute = MarketRouteImport.update({
   id: '/market',
   path: '/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PremiumRoute = PremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TasksRoute = TasksRouteImport.update({
@@ -66,6 +104,11 @@ const WeatherRoute = WeatherRouteImport.update({
 const CommunityIndexRoute = CommunityIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => CommunityRoute,
+} as any)
+const CommunityMapRoute = CommunityMapRouteImport.update({
+  id: '/map',
+  path: '/map',
   getParentRoute: () => CommunityRoute,
 } as any)
 const FarmIndexRoute = FarmIndexRouteImport.update({
@@ -91,6 +134,11 @@ const OnboardingOtpRoute = OnboardingOtpRouteImport.update({
 const OnboardingPhoneRoute = OnboardingPhoneRouteImport.update({
   id: '/onboarding/phone',
   path: '/onboarding/phone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingProfileRoute = OnboardingProfileRouteImport.update({
+  id: '/onboarding/profile',
+  path: '/onboarding/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScanAnalyzingRoute = ScanAnalyzingRouteImport.update({
@@ -122,15 +170,23 @@ const ScanTreatmentIdRoute = ScanTreatmentIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/community': typeof CommunityRouteWithChildren
+  '/expenses': typeof ExpensesRoute
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
+  '/help': typeof HelpRoute
   '/market': typeof MarketRoute
+  '/notifications': typeof NotificationsRoute
+  '/premium': typeof PremiumRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/weather': typeof WeatherRoute
+  '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
+  '/onboarding/profile': typeof OnboardingProfileRoute
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
   '/scan/questions': typeof ScanQuestionsRoute
@@ -141,14 +197,22 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/expenses': typeof ExpensesRoute
   '/features': typeof FeaturesRoute
+  '/help': typeof HelpRoute
   '/market': typeof MarketRoute
+  '/notifications': typeof NotificationsRoute
+  '/premium': typeof PremiumRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/weather': typeof WeatherRoute
+  '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
+  '/onboarding/profile': typeof OnboardingProfileRoute
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
   '/scan/questions': typeof ScanQuestionsRoute
@@ -161,15 +225,23 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/community': typeof CommunityRouteWithChildren
+  '/expenses': typeof ExpensesRoute
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
+  '/help': typeof HelpRoute
   '/market': typeof MarketRoute
+  '/notifications': typeof NotificationsRoute
+  '/premium': typeof PremiumRoute
+  '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/weather': typeof WeatherRoute
+  '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
+  '/onboarding/profile': typeof OnboardingProfileRoute
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
   '/scan/questions': typeof ScanQuestionsRoute
@@ -183,15 +255,23 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/community'
+    | '/expenses'
     | '/farm'
     | '/features'
+    | '/help'
     | '/market'
+    | '/notifications'
+    | '/premium'
+    | '/profile'
+    | '/settings'
     | '/tasks'
     | '/weather'
+    | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
     | '/onboarding/otp'
     | '/onboarding/phone'
+    | '/onboarding/profile'
     | '/scan/analyzing'
     | '/scan/history'
     | '/scan/questions'
@@ -202,14 +282,22 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/expenses'
     | '/features'
+    | '/help'
     | '/market'
+    | '/notifications'
+    | '/premium'
+    | '/profile'
+    | '/settings'
     | '/tasks'
     | '/weather'
+    | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
     | '/onboarding/otp'
     | '/onboarding/phone'
+    | '/onboarding/profile'
     | '/scan/analyzing'
     | '/scan/history'
     | '/scan/questions'
@@ -221,15 +309,23 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/community'
+    | '/expenses'
     | '/farm'
     | '/features'
+    | '/help'
     | '/market'
+    | '/notifications'
+    | '/premium'
+    | '/profile'
+    | '/settings'
     | '/tasks'
     | '/weather'
+    | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
     | '/onboarding/otp'
     | '/onboarding/phone'
+    | '/onboarding/profile'
     | '/scan/analyzing'
     | '/scan/history'
     | '/scan/questions'
@@ -242,13 +338,20 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CommunityRoute: typeof CommunityRouteWithChildren
+  ExpensesRoute: typeof ExpensesRoute
   FarmRoute: typeof FarmRouteWithChildren
   FeaturesRoute: typeof FeaturesRoute
+  HelpRoute: typeof HelpRoute
   MarketRoute: typeof MarketRoute
+  NotificationsRoute: typeof NotificationsRoute
+  PremiumRoute: typeof PremiumRoute
+  ProfileRoute: typeof ProfileRoute
+  SettingsRoute: typeof SettingsRoute
   TasksRoute: typeof TasksRoute
   WeatherRoute: typeof WeatherRoute
   OnboardingOtpRoute: typeof OnboardingOtpRoute
   OnboardingPhoneRoute: typeof OnboardingPhoneRoute
+  OnboardingProfileRoute: typeof OnboardingProfileRoute
   ScanAnalyzingRoute: typeof ScanAnalyzingRoute
   ScanHistoryRoute: typeof ScanHistoryRoute
   ScanQuestionsRoute: typeof ScanQuestionsRoute
@@ -272,6 +375,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/expenses': {
+      id: '/expenses'
+      path: '/expenses'
+      fullPath: '/expenses'
+      preLoaderRoute: typeof ExpensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/farm': {
       id: '/farm'
       path: '/farm'
@@ -286,11 +396,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/market': {
       id: '/market'
       path: '/market'
       fullPath: '/market'
       preLoaderRoute: typeof MarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/premium': {
+      id: '/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof PremiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tasks': {
@@ -312,6 +457,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/community/'
       preLoaderRoute: typeof CommunityIndexRouteImport
+      parentRoute: typeof CommunityRoute
+    }
+    '/community/map': {
+      id: '/community/map'
+      path: '/map'
+      fullPath: '/community/map'
+      preLoaderRoute: typeof CommunityMapRouteImport
       parentRoute: typeof CommunityRoute
     }
     '/farm/': {
@@ -347,6 +499,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding/phone'
       fullPath: '/onboarding/phone'
       preLoaderRoute: typeof OnboardingPhoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/profile': {
+      id: '/onboarding/profile'
+      path: '/onboarding/profile'
+      fullPath: '/onboarding/profile'
+      preLoaderRoute: typeof OnboardingProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scan/analyzing': {
@@ -388,10 +547,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface CommunityRouteChildren {
+  CommunityMapRoute: typeof CommunityMapRoute
   CommunityIndexRoute: typeof CommunityIndexRoute
 }
 
 const CommunityRouteChildren: CommunityRouteChildren = {
+  CommunityMapRoute: CommunityMapRoute,
   CommunityIndexRoute: CommunityIndexRoute,
 }
 
@@ -416,13 +577,20 @@ const FarmRouteWithChildren = FarmRoute._addFileChildren(FarmRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CommunityRoute: CommunityRouteWithChildren,
+  ExpensesRoute: ExpensesRoute,
   FarmRoute: FarmRouteWithChildren,
   FeaturesRoute: FeaturesRoute,
+  HelpRoute: HelpRoute,
   MarketRoute: MarketRoute,
+  NotificationsRoute: NotificationsRoute,
+  PremiumRoute: PremiumRoute,
+  ProfileRoute: ProfileRoute,
+  SettingsRoute: SettingsRoute,
   TasksRoute: TasksRoute,
   WeatherRoute: WeatherRoute,
   OnboardingOtpRoute: OnboardingOtpRoute,
   OnboardingPhoneRoute: OnboardingPhoneRoute,
+  OnboardingProfileRoute: OnboardingProfileRoute,
   ScanAnalyzingRoute: ScanAnalyzingRoute,
   ScanHistoryRoute: ScanHistoryRoute,
   ScanQuestionsRoute: ScanQuestionsRoute,
