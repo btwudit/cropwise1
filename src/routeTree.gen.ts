@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CommunityRouteImport } from './routes/community'
+import { Route as CostBenefitRouteImport } from './routes/cost-benefit'
 import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as FarmRouteImport } from './routes/farm'
 import { Route as FeaturesRouteImport } from './routes/features'
@@ -27,6 +28,7 @@ import { Route as CommunityMapRouteImport } from './routes/community.map'
 import { Route as FarmIndexRouteImport } from './routes/farm.index'
 import { Route as FarmCropsRouteImport } from './routes/farm.crops'
 import { Route as FarmTimelineRouteImport } from './routes/farm.timeline'
+import { Route as OnboardingFarmRouteImport } from './routes/onboarding.farm'
 import { Route as OnboardingOtpRouteImport } from './routes/onboarding.otp'
 import { Route as OnboardingPhoneRouteImport } from './routes/onboarding.phone'
 import { Route as OnboardingProfileRouteImport } from './routes/onboarding.profile'
@@ -44,6 +46,11 @@ const IndexRoute = IndexRouteImport.update({
 const CommunityRoute = CommunityRouteImport.update({
   id: '/community',
   path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CostBenefitRoute = CostBenefitRouteImport.update({
+  id: '/cost-benefit',
+  path: '/cost-benefit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpensesRoute = ExpensesRouteImport.update({
@@ -126,6 +133,11 @@ const FarmTimelineRoute = FarmTimelineRouteImport.update({
   path: '/timeline',
   getParentRoute: () => FarmRoute,
 } as any)
+const OnboardingFarmRoute = OnboardingFarmRouteImport.update({
+  id: '/onboarding/farm',
+  path: '/onboarding/farm',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingOtpRoute = OnboardingOtpRouteImport.update({
   id: '/onboarding/otp',
   path: '/onboarding/otp',
@@ -170,6 +182,7 @@ const ScanTreatmentIdRoute = ScanTreatmentIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/community': typeof CommunityRouteWithChildren
+  '/cost-benefit': typeof CostBenefitRoute
   '/expenses': typeof ExpensesRoute
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
@@ -184,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/farm': typeof OnboardingFarmRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
   '/onboarding/profile': typeof OnboardingProfileRoute
@@ -197,6 +211,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cost-benefit': typeof CostBenefitRoute
   '/expenses': typeof ExpensesRoute
   '/features': typeof FeaturesRoute
   '/help': typeof HelpRoute
@@ -210,6 +225,7 @@ export interface FileRoutesByTo {
   '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/farm': typeof OnboardingFarmRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
   '/onboarding/profile': typeof OnboardingProfileRoute
@@ -225,6 +241,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/community': typeof CommunityRouteWithChildren
+  '/cost-benefit': typeof CostBenefitRoute
   '/expenses': typeof ExpensesRoute
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
@@ -239,6 +256,7 @@ export interface FileRoutesById {
   '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/farm': typeof OnboardingFarmRoute
   '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
   '/onboarding/profile': typeof OnboardingProfileRoute
@@ -255,6 +273,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/community'
+    | '/cost-benefit'
     | '/expenses'
     | '/farm'
     | '/features'
@@ -269,6 +288,7 @@ export interface FileRouteTypes {
     | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
+    | '/onboarding/farm'
     | '/onboarding/otp'
     | '/onboarding/phone'
     | '/onboarding/profile'
@@ -282,6 +302,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cost-benefit'
     | '/expenses'
     | '/features'
     | '/help'
@@ -295,6 +316,7 @@ export interface FileRouteTypes {
     | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
+    | '/onboarding/farm'
     | '/onboarding/otp'
     | '/onboarding/phone'
     | '/onboarding/profile'
@@ -309,6 +331,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/community'
+    | '/cost-benefit'
     | '/expenses'
     | '/farm'
     | '/features'
@@ -323,6 +346,7 @@ export interface FileRouteTypes {
     | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
+    | '/onboarding/farm'
     | '/onboarding/otp'
     | '/onboarding/phone'
     | '/onboarding/profile'
@@ -338,6 +362,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CommunityRoute: typeof CommunityRouteWithChildren
+  CostBenefitRoute: typeof CostBenefitRoute
   ExpensesRoute: typeof ExpensesRoute
   FarmRoute: typeof FarmRouteWithChildren
   FeaturesRoute: typeof FeaturesRoute
@@ -349,6 +374,7 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   TasksRoute: typeof TasksRoute
   WeatherRoute: typeof WeatherRoute
+  OnboardingFarmRoute: typeof OnboardingFarmRoute
   OnboardingOtpRoute: typeof OnboardingOtpRoute
   OnboardingPhoneRoute: typeof OnboardingPhoneRoute
   OnboardingProfileRoute: typeof OnboardingProfileRoute
@@ -373,6 +399,13 @@ declare module '@tanstack/react-router' {
       path: '/community'
       fullPath: '/community'
       preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cost-benefit': {
+      id: '/cost-benefit'
+      path: '/cost-benefit'
+      fullPath: '/cost-benefit'
+      preLoaderRoute: typeof CostBenefitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expenses': {
@@ -487,6 +520,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FarmTimelineRouteImport
       parentRoute: typeof FarmRoute
     }
+    '/onboarding/farm': {
+      id: '/onboarding/farm'
+      path: '/onboarding/farm'
+      fullPath: '/onboarding/farm'
+      preLoaderRoute: typeof OnboardingFarmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/onboarding/otp': {
       id: '/onboarding/otp'
       path: '/onboarding/otp'
@@ -577,6 +617,7 @@ const FarmRouteWithChildren = FarmRoute._addFileChildren(FarmRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CommunityRoute: CommunityRouteWithChildren,
+  CostBenefitRoute: CostBenefitRoute,
   ExpensesRoute: ExpensesRoute,
   FarmRoute: FarmRouteWithChildren,
   FeaturesRoute: FeaturesRoute,
@@ -588,6 +629,7 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   TasksRoute: TasksRoute,
   WeatherRoute: WeatherRoute,
+  OnboardingFarmRoute: OnboardingFarmRoute,
   OnboardingOtpRoute: OnboardingOtpRoute,
   OnboardingPhoneRoute: OnboardingPhoneRoute,
   OnboardingProfileRoute: OnboardingProfileRoute,
