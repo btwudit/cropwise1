@@ -12,10 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FarmRouteImport } from './routes/farm'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as MarketRouteImport } from './routes/market'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as FarmIndexRouteImport } from './routes/farm.index'
 import { Route as FarmCropsRouteImport } from './routes/farm.crops'
 import { Route as FarmTimelineRouteImport } from './routes/farm.timeline'
+import { Route as OnboardingOtpRouteImport } from './routes/onboarding.otp'
 import { Route as OnboardingPhoneRouteImport } from './routes/onboarding.phone'
 import { Route as ScanAnalyzingRouteImport } from './routes/scan.analyzing'
 import { Route as ScanHistoryRouteImport } from './routes/scan.history'
@@ -38,6 +40,11 @@ const FeaturesRoute = FeaturesRouteImport.update({
   path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketRoute = MarketRouteImport.update({
+  id: '/market',
+  path: '/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TasksRoute = TasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
@@ -57,6 +64,11 @@ const FarmTimelineRoute = FarmTimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
   getParentRoute: () => FarmRoute,
+} as any)
+const OnboardingOtpRoute = OnboardingOtpRouteImport.update({
+  id: '/onboarding/otp',
+  path: '/onboarding/otp',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const OnboardingPhoneRoute = OnboardingPhoneRouteImport.update({
   id: '/onboarding/phone',
@@ -93,9 +105,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
+  '/market': typeof MarketRoute
   '/tasks': typeof TasksRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
@@ -107,9 +121,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/features': typeof FeaturesRoute
+  '/market': typeof MarketRoute
   '/tasks': typeof TasksRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
@@ -123,9 +139,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
+  '/market': typeof MarketRoute
   '/tasks': typeof TasksRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/otp': typeof OnboardingOtpRoute
   '/onboarding/phone': typeof OnboardingPhoneRoute
   '/scan/analyzing': typeof ScanAnalyzingRoute
   '/scan/history': typeof ScanHistoryRoute
@@ -140,9 +158,11 @@ export interface FileRouteTypes {
     | '/'
     | '/farm'
     | '/features'
+    | '/market'
     | '/tasks'
     | '/farm/crops'
     | '/farm/timeline'
+    | '/onboarding/otp'
     | '/onboarding/phone'
     | '/scan/analyzing'
     | '/scan/history'
@@ -154,9 +174,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/features'
+    | '/market'
     | '/tasks'
     | '/farm/crops'
     | '/farm/timeline'
+    | '/onboarding/otp'
     | '/onboarding/phone'
     | '/scan/analyzing'
     | '/scan/history'
@@ -169,9 +191,11 @@ export interface FileRouteTypes {
     | '/'
     | '/farm'
     | '/features'
+    | '/market'
     | '/tasks'
     | '/farm/crops'
     | '/farm/timeline'
+    | '/onboarding/otp'
     | '/onboarding/phone'
     | '/scan/analyzing'
     | '/scan/history'
@@ -185,7 +209,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FarmRoute: typeof FarmRouteWithChildren
   FeaturesRoute: typeof FeaturesRoute
+  MarketRoute: typeof MarketRoute
   TasksRoute: typeof TasksRoute
+  OnboardingOtpRoute: typeof OnboardingOtpRoute
   OnboardingPhoneRoute: typeof OnboardingPhoneRoute
   ScanAnalyzingRoute: typeof ScanAnalyzingRoute
   ScanHistoryRoute: typeof ScanHistoryRoute
@@ -217,6 +243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/market': {
+      id: '/market'
+      path: '/market'
+      fullPath: '/market'
+      preLoaderRoute: typeof MarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tasks': {
       id: '/tasks'
       path: '/tasks'
@@ -244,6 +277,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/farm/timeline'
       preLoaderRoute: typeof FarmTimelineRouteImport
       parentRoute: typeof FarmRoute
+    }
+    '/onboarding/otp': {
+      id: '/onboarding/otp'
+      path: '/onboarding/otp'
+      fullPath: '/onboarding/otp'
+      preLoaderRoute: typeof OnboardingOtpRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/onboarding/phone': {
       id: '/onboarding/phone'
@@ -308,7 +348,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FarmRoute: FarmRouteWithChildren,
   FeaturesRoute: FeaturesRoute,
+  MarketRoute: MarketRoute,
   TasksRoute: TasksRoute,
+  OnboardingOtpRoute: OnboardingOtpRoute,
   OnboardingPhoneRoute: OnboardingPhoneRoute,
   ScanAnalyzingRoute: ScanAnalyzingRoute,
   ScanHistoryRoute: ScanHistoryRoute,

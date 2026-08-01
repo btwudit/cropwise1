@@ -7,7 +7,7 @@ import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/onboarding/otp")({
   validateSearch: (search: Record<string, unknown>) => ({
-    phone: typeof search.phone === "string" ? search.phone : "",
+    phone: typeof search["phone"] === "string" ? (search["phone"] as string) : "",
   }),
   head: () => ({
     meta: [
