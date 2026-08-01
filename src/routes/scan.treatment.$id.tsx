@@ -17,7 +17,7 @@ import {
 import { useLang } from "@/lib/i18n";
 import { useStore, newId } from "@/lib/store";
 
-export const Route = createFileRoute("/scan/treatment/$id")({
+export const Route = createFileRoute("/scan/treatment/")({
   component: ScanTreatmentPage,
   head: () => ({
     meta: [

@@ -54,12 +54,11 @@ function ScanAnalyzingPage() {
   }, [progress]);
 
   useEffect(() => {
-    if (progress >= 100) {
-      const timeout = setTimeout(() => {
-        navigate({ to: "/scan/questions" });
-      }, 400);
-      return () => clearTimeout(timeout);
-    }
+    if (progress < 100) return;
+    const timeout = setTimeout(() => {
+      navigate({ to: "/scan/questions" });
+    }, 400);
+    return () => clearTimeout(timeout);
   }, [progress, navigate]);
 
   return (

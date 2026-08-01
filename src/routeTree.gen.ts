@@ -17,6 +17,7 @@ import { Route as ScanAnalyzingRouteImport } from './routes/scan.analyzing'
 import { Route as ScanHistoryRouteImport } from './routes/scan.history'
 import { Route as ScanQuestionsRouteImport } from './routes/scan.questions'
 import { Route as ScanResultRouteImport } from './routes/scan.result.'
+import { Route as ScanTreatmentRouteImport } from './routes/scan.treatment.'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const ScanResultRoute = ScanResultRouteImport.update({
   path: '/scan/result/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScanTreatmentRoute = ScanTreatmentRouteImport.update({
+  id: '/scan/treatment/',
+  path: '/scan/treatment/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/scan/questions': typeof ScanQuestionsRoute
   '/farm/': typeof FarmIndexRoute
   '/scan/result/': typeof ScanResultRoute
+  '/scan/treatment/': typeof ScanTreatmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/scan/questions': typeof ScanQuestionsRoute
   '/farm': typeof FarmIndexRoute
   '/scan/result': typeof ScanResultRoute
+  '/scan/treatment': typeof ScanTreatmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/scan/questions': typeof ScanQuestionsRoute
   '/farm/': typeof FarmIndexRoute
   '/scan/result/': typeof ScanResultRoute
+  '/scan/treatment/': typeof ScanTreatmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/scan/questions'
     | '/farm/'
     | '/scan/result/'
+    | '/scan/treatment/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/scan/questions'
     | '/farm'
     | '/scan/result'
+    | '/scan/treatment'
   id:
     | '__root__'
     | '/'
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/scan/questions'
     | '/farm/'
     | '/scan/result/'
+    | '/scan/treatment/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   ScanHistoryRoute: typeof ScanHistoryRoute
   ScanQuestionsRoute: typeof ScanQuestionsRoute
   ScanResultRoute: typeof ScanResultRoute
+  ScanTreatmentRoute: typeof ScanTreatmentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScanResultRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/scan/treatment/': {
+      id: '/scan/treatment/'
+      path: '/scan/treatment'
+      fullPath: '/scan/treatment/'
+      preLoaderRoute: typeof ScanTreatmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -210,6 +230,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScanHistoryRoute: ScanHistoryRoute,
   ScanQuestionsRoute: ScanQuestionsRoute,
   ScanResultRoute: ScanResultRoute,
+  ScanTreatmentRoute: ScanTreatmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
