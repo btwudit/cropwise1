@@ -16,13 +16,16 @@ import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as FarmRouteImport } from './routes/farm'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as MarketRouteImport } from './routes/market'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SchemesRouteImport } from './routes/schemes'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as WeatherRouteImport } from './routes/weather'
+import { Route as YieldRouteImport } from './routes/yield'
 import { Route as CommunityIndexRouteImport } from './routes/community.index'
 import { Route as CommunityMapRouteImport } from './routes/community.map'
 import { Route as FarmIndexRouteImport } from './routes/farm.index'
@@ -73,6 +76,11 @@ const HelpRoute = HelpRouteImport.update({
   path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketRoute = MarketRouteImport.update({
   id: '/market',
   path: '/market',
@@ -93,6 +101,11 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SchemesRoute = SchemesRouteImport.update({
+  id: '/schemes',
+  path: '/schemes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -106,6 +119,11 @@ const TasksRoute = TasksRouteImport.update({
 const WeatherRoute = WeatherRouteImport.update({
   id: '/weather',
   path: '/weather',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YieldRoute = YieldRouteImport.update({
+  id: '/yield',
+  path: '/yield',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityIndexRoute = CommunityIndexRouteImport.update({
@@ -187,13 +205,16 @@ export interface FileRoutesByFullPath {
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
   '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
   '/market': typeof MarketRoute
   '/notifications': typeof NotificationsRoute
   '/premium': typeof PremiumRoute
   '/profile': typeof ProfileRoute
+  '/schemes': typeof SchemesRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/weather': typeof WeatherRoute
+  '/yield': typeof YieldRoute
   '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
@@ -215,13 +236,16 @@ export interface FileRoutesByTo {
   '/expenses': typeof ExpensesRoute
   '/features': typeof FeaturesRoute
   '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
   '/market': typeof MarketRoute
   '/notifications': typeof NotificationsRoute
   '/premium': typeof PremiumRoute
   '/profile': typeof ProfileRoute
+  '/schemes': typeof SchemesRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/weather': typeof WeatherRoute
+  '/yield': typeof YieldRoute
   '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
@@ -246,13 +270,16 @@ export interface FileRoutesById {
   '/farm': typeof FarmRouteWithChildren
   '/features': typeof FeaturesRoute
   '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
   '/market': typeof MarketRoute
   '/notifications': typeof NotificationsRoute
   '/premium': typeof PremiumRoute
   '/profile': typeof ProfileRoute
+  '/schemes': typeof SchemesRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
   '/weather': typeof WeatherRoute
+  '/yield': typeof YieldRoute
   '/community/map': typeof CommunityMapRoute
   '/farm/crops': typeof FarmCropsRoute
   '/farm/timeline': typeof FarmTimelineRoute
@@ -278,13 +305,16 @@ export interface FileRouteTypes {
     | '/farm'
     | '/features'
     | '/help'
+    | '/home'
     | '/market'
     | '/notifications'
     | '/premium'
     | '/profile'
+    | '/schemes'
     | '/settings'
     | '/tasks'
     | '/weather'
+    | '/yield'
     | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
@@ -306,13 +336,16 @@ export interface FileRouteTypes {
     | '/expenses'
     | '/features'
     | '/help'
+    | '/home'
     | '/market'
     | '/notifications'
     | '/premium'
     | '/profile'
+    | '/schemes'
     | '/settings'
     | '/tasks'
     | '/weather'
+    | '/yield'
     | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
@@ -336,13 +369,16 @@ export interface FileRouteTypes {
     | '/farm'
     | '/features'
     | '/help'
+    | '/home'
     | '/market'
     | '/notifications'
     | '/premium'
     | '/profile'
+    | '/schemes'
     | '/settings'
     | '/tasks'
     | '/weather'
+    | '/yield'
     | '/community/map'
     | '/farm/crops'
     | '/farm/timeline'
@@ -367,13 +403,16 @@ export interface RootRouteChildren {
   FarmRoute: typeof FarmRouteWithChildren
   FeaturesRoute: typeof FeaturesRoute
   HelpRoute: typeof HelpRoute
+  HomeRoute: typeof HomeRoute
   MarketRoute: typeof MarketRoute
   NotificationsRoute: typeof NotificationsRoute
   PremiumRoute: typeof PremiumRoute
   ProfileRoute: typeof ProfileRoute
+  SchemesRoute: typeof SchemesRoute
   SettingsRoute: typeof SettingsRoute
   TasksRoute: typeof TasksRoute
   WeatherRoute: typeof WeatherRoute
+  YieldRoute: typeof YieldRoute
   OnboardingFarmRoute: typeof OnboardingFarmRoute
   OnboardingOtpRoute: typeof OnboardingOtpRoute
   OnboardingPhoneRoute: typeof OnboardingPhoneRoute
@@ -436,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/market': {
       id: '/market'
       path: '/market'
@@ -464,6 +510,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/schemes': {
+      id: '/schemes'
+      path: '/schemes'
+      fullPath: '/schemes'
+      preLoaderRoute: typeof SchemesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -483,6 +536,13 @@ declare module '@tanstack/react-router' {
       path: '/weather'
       fullPath: '/weather'
       preLoaderRoute: typeof WeatherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yield': {
+      id: '/yield'
+      path: '/yield'
+      fullPath: '/yield'
+      preLoaderRoute: typeof YieldRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community/': {
@@ -622,13 +682,16 @@ const rootRouteChildren: RootRouteChildren = {
   FarmRoute: FarmRouteWithChildren,
   FeaturesRoute: FeaturesRoute,
   HelpRoute: HelpRoute,
+  HomeRoute: HomeRoute,
   MarketRoute: MarketRoute,
   NotificationsRoute: NotificationsRoute,
   PremiumRoute: PremiumRoute,
   ProfileRoute: ProfileRoute,
+  SchemesRoute: SchemesRoute,
   SettingsRoute: SettingsRoute,
   TasksRoute: TasksRoute,
   WeatherRoute: WeatherRoute,
+  YieldRoute: YieldRoute,
   OnboardingFarmRoute: OnboardingFarmRoute,
   OnboardingOtpRoute: OnboardingOtpRoute,
   OnboardingPhoneRoute: OnboardingPhoneRoute,
