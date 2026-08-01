@@ -127,7 +127,7 @@ function ScanCapture() {
 
         <Button
           size="lg"
-          onClick={() => navigate({ to: "/scan/analyzing", search: { crop: cropKey } })}
+          onClick={() => navigate({ to: "/scan/analyzing" })}
         >
           <Sparkles className="size-4" />
           {t({ hi: "AI जांच शुरू करें", en: "Start AI diagnosis" })}
