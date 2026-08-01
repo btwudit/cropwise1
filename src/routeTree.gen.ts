@@ -10,33 +10,436 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CommunityRouteImport } from './routes/community'
+import { Route as CostBenefitRouteImport } from './routes/cost-benefit'
+import { Route as ExpensesRouteImport } from './routes/expenses'
+import { Route as FarmRouteImport } from './routes/farm'
+import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as MarketRouteImport } from './routes/market'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as PremiumRouteImport } from './routes/premium'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ScanRouteImport } from './routes/scan'
+import { Route as SchemesRouteImport } from './routes/schemes'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as WeatherRouteImport } from './routes/weather'
+import { Route as YieldRouteImport } from './routes/yield'
+import { Route as CommunityIndexRouteImport } from './routes/community.index'
+import { Route as CommunityMapRouteImport } from './routes/community.map'
+import { Route as FarmIndexRouteImport } from './routes/farm.index'
+import { Route as FarmCropsRouteImport } from './routes/farm.crops'
+import { Route as FarmTimelineRouteImport } from './routes/farm.timeline'
+import { Route as OnboardingFarmRouteImport } from './routes/onboarding.farm'
+import { Route as OnboardingOtpRouteImport } from './routes/onboarding.otp'
+import { Route as OnboardingPhoneRouteImport } from './routes/onboarding.phone'
+import { Route as OnboardingProfileRouteImport } from './routes/onboarding.profile'
+import { Route as ScanIndexRouteImport } from './routes/scan.index'
+import { Route as ScanAnalyzingRouteImport } from './routes/scan.analyzing'
+import { Route as ScanHistoryRouteImport } from './routes/scan.history'
+import { Route as ScanQuestionsRouteImport } from './routes/scan.questions'
+import { Route as ScanResultIdRouteImport } from './routes/scan.result.$id'
+import { Route as ScanTreatmentIdRouteImport } from './routes/scan.treatment.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CostBenefitRoute = CostBenefitRouteImport.update({
+  id: '/cost-benefit',
+  path: '/cost-benefit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpensesRoute = ExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FarmRoute = FarmRouteImport.update({
+  id: '/farm',
+  path: '/farm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketRoute = MarketRouteImport.update({
+  id: '/market',
+  path: '/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PremiumRoute = PremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanRoute = ScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchemesRoute = SchemesRouteImport.update({
+  id: '/schemes',
+  path: '/schemes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeatherRoute = WeatherRouteImport.update({
+  id: '/weather',
+  path: '/weather',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YieldRoute = YieldRouteImport.update({
+  id: '/yield',
+  path: '/yield',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityIndexRoute = CommunityIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CommunityRoute,
+} as any)
+const CommunityMapRoute = CommunityMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => CommunityRoute,
+} as any)
+const FarmIndexRoute = FarmIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FarmRoute,
+} as any)
+const FarmCropsRoute = FarmCropsRouteImport.update({
+  id: '/crops',
+  path: '/crops',
+  getParentRoute: () => FarmRoute,
+} as any)
+const FarmTimelineRoute = FarmTimelineRouteImport.update({
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => FarmRoute,
+} as any)
+const OnboardingFarmRoute = OnboardingFarmRouteImport.update({
+  id: '/onboarding/farm',
+  path: '/onboarding/farm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingOtpRoute = OnboardingOtpRouteImport.update({
+  id: '/onboarding/otp',
+  path: '/onboarding/otp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingPhoneRoute = OnboardingPhoneRouteImport.update({
+  id: '/onboarding/phone',
+  path: '/onboarding/phone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingProfileRoute = OnboardingProfileRouteImport.update({
+  id: '/onboarding/profile',
+  path: '/onboarding/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanIndexRoute = ScanIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ScanRoute,
+} as any)
+const ScanAnalyzingRoute = ScanAnalyzingRouteImport.update({
+  id: '/analyzing',
+  path: '/analyzing',
+  getParentRoute: () => ScanRoute,
+} as any)
+const ScanHistoryRoute = ScanHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => ScanRoute,
+} as any)
+const ScanQuestionsRoute = ScanQuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => ScanRoute,
+} as any)
+const ScanResultIdRoute = ScanResultIdRouteImport.update({
+  id: '/result/$id',
+  path: '/result/$id',
+  getParentRoute: () => ScanRoute,
+} as any)
+const ScanTreatmentIdRoute = ScanTreatmentIdRouteImport.update({
+  id: '/treatment/$id',
+  path: '/treatment/$id',
+  getParentRoute: () => ScanRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/community': typeof CommunityRouteWithChildren
+  '/cost-benefit': typeof CostBenefitRoute
+  '/expenses': typeof ExpensesRoute
+  '/farm': typeof FarmRouteWithChildren
+  '/features': typeof FeaturesRoute
+  '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
+  '/market': typeof MarketRoute
+  '/notifications': typeof NotificationsRoute
+  '/premium': typeof PremiumRoute
+  '/profile': typeof ProfileRoute
+  '/scan': typeof ScanRouteWithChildren
+  '/schemes': typeof SchemesRoute
+  '/settings': typeof SettingsRoute
+  '/tasks': typeof TasksRoute
+  '/weather': typeof WeatherRoute
+  '/yield': typeof YieldRoute
+  '/community/map': typeof CommunityMapRoute
+  '/farm/crops': typeof FarmCropsRoute
+  '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/farm': typeof OnboardingFarmRoute
+  '/onboarding/otp': typeof OnboardingOtpRoute
+  '/onboarding/phone': typeof OnboardingPhoneRoute
+  '/onboarding/profile': typeof OnboardingProfileRoute
+  '/scan/analyzing': typeof ScanAnalyzingRoute
+  '/scan/history': typeof ScanHistoryRoute
+  '/scan/questions': typeof ScanQuestionsRoute
+  '/community/': typeof CommunityIndexRoute
+  '/farm/': typeof FarmIndexRoute
+  '/scan/': typeof ScanIndexRoute
+  '/scan/result/$id': typeof ScanResultIdRoute
+  '/scan/treatment/$id': typeof ScanTreatmentIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cost-benefit': typeof CostBenefitRoute
+  '/expenses': typeof ExpensesRoute
+  '/features': typeof FeaturesRoute
+  '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
+  '/market': typeof MarketRoute
+  '/notifications': typeof NotificationsRoute
+  '/premium': typeof PremiumRoute
+  '/profile': typeof ProfileRoute
+  '/schemes': typeof SchemesRoute
+  '/settings': typeof SettingsRoute
+  '/tasks': typeof TasksRoute
+  '/weather': typeof WeatherRoute
+  '/yield': typeof YieldRoute
+  '/community/map': typeof CommunityMapRoute
+  '/farm/crops': typeof FarmCropsRoute
+  '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/farm': typeof OnboardingFarmRoute
+  '/onboarding/otp': typeof OnboardingOtpRoute
+  '/onboarding/phone': typeof OnboardingPhoneRoute
+  '/onboarding/profile': typeof OnboardingProfileRoute
+  '/scan/analyzing': typeof ScanAnalyzingRoute
+  '/scan/history': typeof ScanHistoryRoute
+  '/scan/questions': typeof ScanQuestionsRoute
+  '/community': typeof CommunityIndexRoute
+  '/farm': typeof FarmIndexRoute
+  '/scan': typeof ScanIndexRoute
+  '/scan/result/$id': typeof ScanResultIdRoute
+  '/scan/treatment/$id': typeof ScanTreatmentIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/community': typeof CommunityRouteWithChildren
+  '/cost-benefit': typeof CostBenefitRoute
+  '/expenses': typeof ExpensesRoute
+  '/farm': typeof FarmRouteWithChildren
+  '/features': typeof FeaturesRoute
+  '/help': typeof HelpRoute
+  '/home': typeof HomeRoute
+  '/market': typeof MarketRoute
+  '/notifications': typeof NotificationsRoute
+  '/premium': typeof PremiumRoute
+  '/profile': typeof ProfileRoute
+  '/scan': typeof ScanRouteWithChildren
+  '/schemes': typeof SchemesRoute
+  '/settings': typeof SettingsRoute
+  '/tasks': typeof TasksRoute
+  '/weather': typeof WeatherRoute
+  '/yield': typeof YieldRoute
+  '/community/map': typeof CommunityMapRoute
+  '/farm/crops': typeof FarmCropsRoute
+  '/farm/timeline': typeof FarmTimelineRoute
+  '/onboarding/farm': typeof OnboardingFarmRoute
+  '/onboarding/otp': typeof OnboardingOtpRoute
+  '/onboarding/phone': typeof OnboardingPhoneRoute
+  '/onboarding/profile': typeof OnboardingProfileRoute
+  '/scan/analyzing': typeof ScanAnalyzingRoute
+  '/scan/history': typeof ScanHistoryRoute
+  '/scan/questions': typeof ScanQuestionsRoute
+  '/community/': typeof CommunityIndexRoute
+  '/farm/': typeof FarmIndexRoute
+  '/scan/': typeof ScanIndexRoute
+  '/scan/result/$id': typeof ScanResultIdRoute
+  '/scan/treatment/$id': typeof ScanTreatmentIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/community'
+    | '/cost-benefit'
+    | '/expenses'
+    | '/farm'
+    | '/features'
+    | '/help'
+    | '/home'
+    | '/market'
+    | '/notifications'
+    | '/premium'
+    | '/profile'
+    | '/scan'
+    | '/schemes'
+    | '/settings'
+    | '/tasks'
+    | '/weather'
+    | '/yield'
+    | '/community/map'
+    | '/farm/crops'
+    | '/farm/timeline'
+    | '/onboarding/farm'
+    | '/onboarding/otp'
+    | '/onboarding/phone'
+    | '/onboarding/profile'
+    | '/scan/analyzing'
+    | '/scan/history'
+    | '/scan/questions'
+    | '/community/'
+    | '/farm/'
+    | '/scan/'
+    | '/scan/result/$id'
+    | '/scan/treatment/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cost-benefit'
+    | '/expenses'
+    | '/features'
+    | '/help'
+    | '/home'
+    | '/market'
+    | '/notifications'
+    | '/premium'
+    | '/profile'
+    | '/schemes'
+    | '/settings'
+    | '/tasks'
+    | '/weather'
+    | '/yield'
+    | '/community/map'
+    | '/farm/crops'
+    | '/farm/timeline'
+    | '/onboarding/farm'
+    | '/onboarding/otp'
+    | '/onboarding/phone'
+    | '/onboarding/profile'
+    | '/scan/analyzing'
+    | '/scan/history'
+    | '/scan/questions'
+    | '/community'
+    | '/farm'
+    | '/scan'
+    | '/scan/result/$id'
+    | '/scan/treatment/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/community'
+    | '/cost-benefit'
+    | '/expenses'
+    | '/farm'
+    | '/features'
+    | '/help'
+    | '/home'
+    | '/market'
+    | '/notifications'
+    | '/premium'
+    | '/profile'
+    | '/scan'
+    | '/schemes'
+    | '/settings'
+    | '/tasks'
+    | '/weather'
+    | '/yield'
+    | '/community/map'
+    | '/farm/crops'
+    | '/farm/timeline'
+    | '/onboarding/farm'
+    | '/onboarding/otp'
+    | '/onboarding/phone'
+    | '/onboarding/profile'
+    | '/scan/analyzing'
+    | '/scan/history'
+    | '/scan/questions'
+    | '/community/'
+    | '/farm/'
+    | '/scan/'
+    | '/scan/result/$id'
+    | '/scan/treatment/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CommunityRoute: typeof CommunityRouteWithChildren
+  CostBenefitRoute: typeof CostBenefitRoute
+  ExpensesRoute: typeof ExpensesRoute
+  FarmRoute: typeof FarmRouteWithChildren
+  FeaturesRoute: typeof FeaturesRoute
+  HelpRoute: typeof HelpRoute
+  HomeRoute: typeof HomeRoute
+  MarketRoute: typeof MarketRoute
+  NotificationsRoute: typeof NotificationsRoute
+  PremiumRoute: typeof PremiumRoute
+  ProfileRoute: typeof ProfileRoute
+  ScanRoute: typeof ScanRouteWithChildren
+  SchemesRoute: typeof SchemesRoute
+  SettingsRoute: typeof SettingsRoute
+  TasksRoute: typeof TasksRoute
+  WeatherRoute: typeof WeatherRoute
+  YieldRoute: typeof YieldRoute
+  OnboardingFarmRoute: typeof OnboardingFarmRoute
+  OnboardingOtpRoute: typeof OnboardingOtpRoute
+  OnboardingPhoneRoute: typeof OnboardingPhoneRoute
+  OnboardingProfileRoute: typeof OnboardingProfileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +451,305 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cost-benefit': {
+      id: '/cost-benefit'
+      path: '/cost-benefit'
+      fullPath: '/cost-benefit'
+      preLoaderRoute: typeof CostBenefitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expenses': {
+      id: '/expenses'
+      path: '/expenses'
+      fullPath: '/expenses'
+      preLoaderRoute: typeof ExpensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/farm': {
+      id: '/farm'
+      path: '/farm'
+      fullPath: '/farm'
+      preLoaderRoute: typeof FarmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market': {
+      id: '/market'
+      path: '/market'
+      fullPath: '/market'
+      preLoaderRoute: typeof MarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/premium': {
+      id: '/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof PremiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan': {
+      id: '/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schemes': {
+      id: '/schemes'
+      path: '/schemes'
+      fullPath: '/schemes'
+      preLoaderRoute: typeof SchemesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weather': {
+      id: '/weather'
+      path: '/weather'
+      fullPath: '/weather'
+      preLoaderRoute: typeof WeatherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yield': {
+      id: '/yield'
+      path: '/yield'
+      fullPath: '/yield'
+      preLoaderRoute: typeof YieldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/': {
+      id: '/community/'
+      path: '/'
+      fullPath: '/community/'
+      preLoaderRoute: typeof CommunityIndexRouteImport
+      parentRoute: typeof CommunityRoute
+    }
+    '/community/map': {
+      id: '/community/map'
+      path: '/map'
+      fullPath: '/community/map'
+      preLoaderRoute: typeof CommunityMapRouteImport
+      parentRoute: typeof CommunityRoute
+    }
+    '/farm/': {
+      id: '/farm/'
+      path: '/'
+      fullPath: '/farm/'
+      preLoaderRoute: typeof FarmIndexRouteImport
+      parentRoute: typeof FarmRoute
+    }
+    '/farm/crops': {
+      id: '/farm/crops'
+      path: '/crops'
+      fullPath: '/farm/crops'
+      preLoaderRoute: typeof FarmCropsRouteImport
+      parentRoute: typeof FarmRoute
+    }
+    '/farm/timeline': {
+      id: '/farm/timeline'
+      path: '/timeline'
+      fullPath: '/farm/timeline'
+      preLoaderRoute: typeof FarmTimelineRouteImport
+      parentRoute: typeof FarmRoute
+    }
+    '/onboarding/farm': {
+      id: '/onboarding/farm'
+      path: '/onboarding/farm'
+      fullPath: '/onboarding/farm'
+      preLoaderRoute: typeof OnboardingFarmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/otp': {
+      id: '/onboarding/otp'
+      path: '/onboarding/otp'
+      fullPath: '/onboarding/otp'
+      preLoaderRoute: typeof OnboardingOtpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/phone': {
+      id: '/onboarding/phone'
+      path: '/onboarding/phone'
+      fullPath: '/onboarding/phone'
+      preLoaderRoute: typeof OnboardingPhoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/profile': {
+      id: '/onboarding/profile'
+      path: '/onboarding/profile'
+      fullPath: '/onboarding/profile'
+      preLoaderRoute: typeof OnboardingProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/': {
+      id: '/scan/'
+      path: '/'
+      fullPath: '/scan/'
+      preLoaderRoute: typeof ScanIndexRouteImport
+      parentRoute: typeof ScanRoute
+    }
+    '/scan/analyzing': {
+      id: '/scan/analyzing'
+      path: '/analyzing'
+      fullPath: '/scan/analyzing'
+      preLoaderRoute: typeof ScanAnalyzingRouteImport
+      parentRoute: typeof ScanRoute
+    }
+    '/scan/history': {
+      id: '/scan/history'
+      path: '/history'
+      fullPath: '/scan/history'
+      preLoaderRoute: typeof ScanHistoryRouteImport
+      parentRoute: typeof ScanRoute
+    }
+    '/scan/questions': {
+      id: '/scan/questions'
+      path: '/questions'
+      fullPath: '/scan/questions'
+      preLoaderRoute: typeof ScanQuestionsRouteImport
+      parentRoute: typeof ScanRoute
+    }
+    '/scan/result/$id': {
+      id: '/scan/result/$id'
+      path: '/result/$id'
+      fullPath: '/scan/result/$id'
+      preLoaderRoute: typeof ScanResultIdRouteImport
+      parentRoute: typeof ScanRoute
+    }
+    '/scan/treatment/$id': {
+      id: '/scan/treatment/$id'
+      path: '/treatment/$id'
+      fullPath: '/scan/treatment/$id'
+      preLoaderRoute: typeof ScanTreatmentIdRouteImport
+      parentRoute: typeof ScanRoute
+    }
   }
 }
 
+interface CommunityRouteChildren {
+  CommunityMapRoute: typeof CommunityMapRoute
+  CommunityIndexRoute: typeof CommunityIndexRoute
+}
+
+const CommunityRouteChildren: CommunityRouteChildren = {
+  CommunityMapRoute: CommunityMapRoute,
+  CommunityIndexRoute: CommunityIndexRoute,
+}
+
+const CommunityRouteWithChildren = CommunityRoute._addFileChildren(
+  CommunityRouteChildren,
+)
+
+interface FarmRouteChildren {
+  FarmCropsRoute: typeof FarmCropsRoute
+  FarmTimelineRoute: typeof FarmTimelineRoute
+  FarmIndexRoute: typeof FarmIndexRoute
+}
+
+const FarmRouteChildren: FarmRouteChildren = {
+  FarmCropsRoute: FarmCropsRoute,
+  FarmTimelineRoute: FarmTimelineRoute,
+  FarmIndexRoute: FarmIndexRoute,
+}
+
+const FarmRouteWithChildren = FarmRoute._addFileChildren(FarmRouteChildren)
+
+interface ScanRouteChildren {
+  ScanAnalyzingRoute: typeof ScanAnalyzingRoute
+  ScanHistoryRoute: typeof ScanHistoryRoute
+  ScanQuestionsRoute: typeof ScanQuestionsRoute
+  ScanIndexRoute: typeof ScanIndexRoute
+  ScanResultIdRoute: typeof ScanResultIdRoute
+  ScanTreatmentIdRoute: typeof ScanTreatmentIdRoute
+}
+
+const ScanRouteChildren: ScanRouteChildren = {
+  ScanAnalyzingRoute: ScanAnalyzingRoute,
+  ScanHistoryRoute: ScanHistoryRoute,
+  ScanQuestionsRoute: ScanQuestionsRoute,
+  ScanIndexRoute: ScanIndexRoute,
+  ScanResultIdRoute: ScanResultIdRoute,
+  ScanTreatmentIdRoute: ScanTreatmentIdRoute,
+}
+
+const ScanRouteWithChildren = ScanRoute._addFileChildren(ScanRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CommunityRoute: CommunityRouteWithChildren,
+  CostBenefitRoute: CostBenefitRoute,
+  ExpensesRoute: ExpensesRoute,
+  FarmRoute: FarmRouteWithChildren,
+  FeaturesRoute: FeaturesRoute,
+  HelpRoute: HelpRoute,
+  HomeRoute: HomeRoute,
+  MarketRoute: MarketRoute,
+  NotificationsRoute: NotificationsRoute,
+  PremiumRoute: PremiumRoute,
+  ProfileRoute: ProfileRoute,
+  ScanRoute: ScanRouteWithChildren,
+  SchemesRoute: SchemesRoute,
+  SettingsRoute: SettingsRoute,
+  TasksRoute: TasksRoute,
+  WeatherRoute: WeatherRoute,
+  YieldRoute: YieldRoute,
+  OnboardingFarmRoute: OnboardingFarmRoute,
+  OnboardingOtpRoute: OnboardingOtpRoute,
+  OnboardingPhoneRoute: OnboardingPhoneRoute,
+  OnboardingProfileRoute: OnboardingProfileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
