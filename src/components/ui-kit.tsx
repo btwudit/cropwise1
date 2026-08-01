@@ -83,7 +83,7 @@ export function Card({
 }: {
   children: ReactNode;
   className?: string | undefined;
-  onClick?: () => void | undefined;
+  onClick?: (() => void) | undefined;
 }) {
   if (onClick) {
     return (
@@ -370,7 +370,7 @@ export function Chip({
 }: {
   active?: boolean | undefined;
   children: ReactNode;
-  onClick?: () => void | undefined;
+  onClick?: (() => void) | undefined;
 }) {
   return (
     <button
@@ -388,7 +388,7 @@ export function Chip({
   );
 }
 
-export function Skeleton({ className }: { className?: string }) {
+export function Skeleton({ className }: { className?: string | undefined }) {
   return <div className={cn("shimmer rounded-xl", className)} />;
 }
 
