@@ -10,33 +10,124 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FarmRouteImport } from './routes/farm'
+import { Route as FarmIndexRouteImport } from './routes/farm.index'
+import { Route as FarmCropsRouteImport } from './routes/farm.crops'
+import { Route as ScanAnalyzingRouteImport } from './routes/scan.analyzing'
+import { Route as ScanHistoryRouteImport } from './routes/scan.history'
+import { Route as ScanQuestionsRouteImport } from './routes/scan.questions'
+import { Route as ScanResultRouteImport } from './routes/scan.result.'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FarmRoute = FarmRouteImport.update({
+  id: '/farm',
+  path: '/farm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FarmIndexRoute = FarmIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FarmRoute,
+} as any)
+const FarmCropsRoute = FarmCropsRouteImport.update({
+  id: '/crops',
+  path: '/crops',
+  getParentRoute: () => FarmRoute,
+} as any)
+const ScanAnalyzingRoute = ScanAnalyzingRouteImport.update({
+  id: '/scan/analyzing',
+  path: '/scan/analyzing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanHistoryRoute = ScanHistoryRouteImport.update({
+  id: '/scan/history',
+  path: '/scan/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanQuestionsRoute = ScanQuestionsRouteImport.update({
+  id: '/scan/questions',
+  path: '/scan/questions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanResultRoute = ScanResultRouteImport.update({
+  id: '/scan/result/',
+  path: '/scan/result/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/farm': typeof FarmRouteWithChildren
+  '/farm/crops': typeof FarmCropsRoute
+  '/scan/analyzing': typeof ScanAnalyzingRoute
+  '/scan/history': typeof ScanHistoryRoute
+  '/scan/questions': typeof ScanQuestionsRoute
+  '/farm/': typeof FarmIndexRoute
+  '/scan/result/': typeof ScanResultRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/farm/crops': typeof FarmCropsRoute
+  '/scan/analyzing': typeof ScanAnalyzingRoute
+  '/scan/history': typeof ScanHistoryRoute
+  '/scan/questions': typeof ScanQuestionsRoute
+  '/farm': typeof FarmIndexRoute
+  '/scan/result': typeof ScanResultRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/farm': typeof FarmRouteWithChildren
+  '/farm/crops': typeof FarmCropsRoute
+  '/scan/analyzing': typeof ScanAnalyzingRoute
+  '/scan/history': typeof ScanHistoryRoute
+  '/scan/questions': typeof ScanQuestionsRoute
+  '/farm/': typeof FarmIndexRoute
+  '/scan/result/': typeof ScanResultRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/farm'
+    | '/farm/crops'
+    | '/scan/analyzing'
+    | '/scan/history'
+    | '/scan/questions'
+    | '/farm/'
+    | '/scan/result/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/farm/crops'
+    | '/scan/analyzing'
+    | '/scan/history'
+    | '/scan/questions'
+    | '/farm'
+    | '/scan/result'
+  id:
+    | '__root__'
+    | '/'
+    | '/farm'
+    | '/farm/crops'
+    | '/scan/analyzing'
+    | '/scan/history'
+    | '/scan/questions'
+    | '/farm/'
+    | '/scan/result/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FarmRoute: typeof FarmRouteWithChildren
+  ScanAnalyzingRoute: typeof ScanAnalyzingRoute
+  ScanHistoryRoute: typeof ScanHistoryRoute
+  ScanQuestionsRoute: typeof ScanQuestionsRoute
+  ScanResultRoute: typeof ScanResultRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +139,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/farm': {
+      id: '/farm'
+      path: '/farm'
+      fullPath: '/farm'
+      preLoaderRoute: typeof FarmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/farm/': {
+      id: '/farm/'
+      path: '/'
+      fullPath: '/farm/'
+      preLoaderRoute: typeof FarmIndexRouteImport
+      parentRoute: typeof FarmRoute
+    }
+    '/farm/crops': {
+      id: '/farm/crops'
+      path: '/crops'
+      fullPath: '/farm/crops'
+      preLoaderRoute: typeof FarmCropsRouteImport
+      parentRoute: typeof FarmRoute
+    }
+    '/scan/analyzing': {
+      id: '/scan/analyzing'
+      path: '/scan/analyzing'
+      fullPath: '/scan/analyzing'
+      preLoaderRoute: typeof ScanAnalyzingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/history': {
+      id: '/scan/history'
+      path: '/scan/history'
+      fullPath: '/scan/history'
+      preLoaderRoute: typeof ScanHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/questions': {
+      id: '/scan/questions'
+      path: '/scan/questions'
+      fullPath: '/scan/questions'
+      preLoaderRoute: typeof ScanQuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan/result/': {
+      id: '/scan/result/'
+      path: '/scan/result'
+      fullPath: '/scan/result/'
+      preLoaderRoute: typeof ScanResultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface FarmRouteChildren {
+  FarmCropsRoute: typeof FarmCropsRoute
+  FarmIndexRoute: typeof FarmIndexRoute
+}
+
+const FarmRouteChildren: FarmRouteChildren = {
+  FarmCropsRoute: FarmCropsRoute,
+  FarmIndexRoute: FarmIndexRoute,
+}
+
+const FarmRouteWithChildren = FarmRoute._addFileChildren(FarmRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FarmRoute: FarmRouteWithChildren,
+  ScanAnalyzingRoute: ScanAnalyzingRoute,
+  ScanHistoryRoute: ScanHistoryRoute,
+  ScanQuestionsRoute: ScanQuestionsRoute,
+  ScanResultRoute: ScanResultRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
