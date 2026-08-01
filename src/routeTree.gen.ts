@@ -21,6 +21,7 @@ import { Route as MarketRouteImport } from './routes/market'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SchemesRouteImport } from './routes/schemes'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TasksRouteImport } from './routes/tasks'
@@ -101,6 +102,11 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ScanRoute = ScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SchemesRoute = SchemesRouteImport.update({
   id: '/schemes',
   path: '/schemes',
@@ -172,29 +178,29 @@ const OnboardingProfileRoute = OnboardingProfileRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScanAnalyzingRoute = ScanAnalyzingRouteImport.update({
-  id: '/scan/analyzing',
-  path: '/scan/analyzing',
-  getParentRoute: () => rootRouteImport,
+  id: '/analyzing',
+  path: '/analyzing',
+  getParentRoute: () => ScanRoute,
 } as any)
 const ScanHistoryRoute = ScanHistoryRouteImport.update({
-  id: '/scan/history',
-  path: '/scan/history',
-  getParentRoute: () => rootRouteImport,
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => ScanRoute,
 } as any)
 const ScanQuestionsRoute = ScanQuestionsRouteImport.update({
-  id: '/scan/questions',
-  path: '/scan/questions',
-  getParentRoute: () => rootRouteImport,
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => ScanRoute,
 } as any)
 const ScanResultIdRoute = ScanResultIdRouteImport.update({
-  id: '/scan/result/$id',
-  path: '/scan/result/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/result/$id',
+  path: '/result/$id',
+  getParentRoute: () => ScanRoute,
 } as any)
 const ScanTreatmentIdRoute = ScanTreatmentIdRouteImport.update({
-  id: '/scan/treatment/$id',
-  path: '/scan/treatment/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/treatment/$id',
+  path: '/treatment/$id',
+  getParentRoute: () => ScanRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -210,6 +216,7 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof NotificationsRoute
   '/premium': typeof PremiumRoute
   '/profile': typeof ProfileRoute
+  '/scan': typeof ScanRouteWithChildren
   '/schemes': typeof SchemesRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
@@ -241,6 +248,7 @@ export interface FileRoutesByTo {
   '/notifications': typeof NotificationsRoute
   '/premium': typeof PremiumRoute
   '/profile': typeof ProfileRoute
+  '/scan': typeof ScanRouteWithChildren
   '/schemes': typeof SchemesRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
@@ -275,6 +283,7 @@ export interface FileRoutesById {
   '/notifications': typeof NotificationsRoute
   '/premium': typeof PremiumRoute
   '/profile': typeof ProfileRoute
+  '/scan': typeof ScanRouteWithChildren
   '/schemes': typeof SchemesRoute
   '/settings': typeof SettingsRoute
   '/tasks': typeof TasksRoute
@@ -310,6 +319,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/premium'
     | '/profile'
+    | '/scan'
     | '/schemes'
     | '/settings'
     | '/tasks'
@@ -341,6 +351,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/premium'
     | '/profile'
+    | '/scan'
     | '/schemes'
     | '/settings'
     | '/tasks'
@@ -374,6 +385,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/premium'
     | '/profile'
+    | '/scan'
     | '/schemes'
     | '/settings'
     | '/tasks'
@@ -408,6 +420,7 @@ export interface RootRouteChildren {
   NotificationsRoute: typeof NotificationsRoute
   PremiumRoute: typeof PremiumRoute
   ProfileRoute: typeof ProfileRoute
+  ScanRoute: typeof ScanRouteWithChildren
   SchemesRoute: typeof SchemesRoute
   SettingsRoute: typeof SettingsRoute
   TasksRoute: typeof TasksRoute
@@ -417,11 +430,6 @@ export interface RootRouteChildren {
   OnboardingOtpRoute: typeof OnboardingOtpRoute
   OnboardingPhoneRoute: typeof OnboardingPhoneRoute
   OnboardingProfileRoute: typeof OnboardingProfileRoute
-  ScanAnalyzingRoute: typeof ScanAnalyzingRoute
-  ScanHistoryRoute: typeof ScanHistoryRoute
-  ScanQuestionsRoute: typeof ScanQuestionsRoute
-  ScanResultIdRoute: typeof ScanResultIdRoute
-  ScanTreatmentIdRoute: typeof ScanTreatmentIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -508,6 +516,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan': {
+      id: '/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof ScanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/schemes': {
@@ -610,38 +625,38 @@ declare module '@tanstack/react-router' {
     }
     '/scan/analyzing': {
       id: '/scan/analyzing'
-      path: '/scan/analyzing'
+      path: '/analyzing'
       fullPath: '/scan/analyzing'
       preLoaderRoute: typeof ScanAnalyzingRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ScanRoute
     }
     '/scan/history': {
       id: '/scan/history'
-      path: '/scan/history'
+      path: '/history'
       fullPath: '/scan/history'
       preLoaderRoute: typeof ScanHistoryRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ScanRoute
     }
     '/scan/questions': {
       id: '/scan/questions'
-      path: '/scan/questions'
+      path: '/questions'
       fullPath: '/scan/questions'
       preLoaderRoute: typeof ScanQuestionsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ScanRoute
     }
     '/scan/result/$id': {
       id: '/scan/result/$id'
-      path: '/scan/result/$id'
+      path: '/result/$id'
       fullPath: '/scan/result/$id'
       preLoaderRoute: typeof ScanResultIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ScanRoute
     }
     '/scan/treatment/$id': {
       id: '/scan/treatment/$id'
-      path: '/scan/treatment/$id'
+      path: '/treatment/$id'
       fullPath: '/scan/treatment/$id'
       preLoaderRoute: typeof ScanTreatmentIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ScanRoute
     }
   }
 }
@@ -674,6 +689,24 @@ const FarmRouteChildren: FarmRouteChildren = {
 
 const FarmRouteWithChildren = FarmRoute._addFileChildren(FarmRouteChildren)
 
+interface ScanRouteChildren {
+  ScanAnalyzingRoute: typeof ScanAnalyzingRoute
+  ScanHistoryRoute: typeof ScanHistoryRoute
+  ScanQuestionsRoute: typeof ScanQuestionsRoute
+  ScanResultIdRoute: typeof ScanResultIdRoute
+  ScanTreatmentIdRoute: typeof ScanTreatmentIdRoute
+}
+
+const ScanRouteChildren: ScanRouteChildren = {
+  ScanAnalyzingRoute: ScanAnalyzingRoute,
+  ScanHistoryRoute: ScanHistoryRoute,
+  ScanQuestionsRoute: ScanQuestionsRoute,
+  ScanResultIdRoute: ScanResultIdRoute,
+  ScanTreatmentIdRoute: ScanTreatmentIdRoute,
+}
+
+const ScanRouteWithChildren = ScanRoute._addFileChildren(ScanRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CommunityRoute: CommunityRouteWithChildren,
@@ -687,6 +720,7 @@ const rootRouteChildren: RootRouteChildren = {
   NotificationsRoute: NotificationsRoute,
   PremiumRoute: PremiumRoute,
   ProfileRoute: ProfileRoute,
+  ScanRoute: ScanRouteWithChildren,
   SchemesRoute: SchemesRoute,
   SettingsRoute: SettingsRoute,
   TasksRoute: TasksRoute,
@@ -696,11 +730,6 @@ const rootRouteChildren: RootRouteChildren = {
   OnboardingOtpRoute: OnboardingOtpRoute,
   OnboardingPhoneRoute: OnboardingPhoneRoute,
   OnboardingProfileRoute: OnboardingProfileRoute,
-  ScanAnalyzingRoute: ScanAnalyzingRoute,
-  ScanHistoryRoute: ScanHistoryRoute,
-  ScanQuestionsRoute: ScanQuestionsRoute,
-  ScanResultIdRoute: ScanResultIdRoute,
-  ScanTreatmentIdRoute: ScanTreatmentIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
